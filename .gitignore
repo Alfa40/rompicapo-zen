@@ -2,3 +2,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 .proposta/
+
+# segreti: non mettere mai i file .env su GitHub
+.env
+.env.*
+!.env.example
