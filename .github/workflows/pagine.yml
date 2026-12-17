@@ -33,14 +33,14 @@ jobs:
         run: |
           mkdir _site
           git archive origin/main | tar -x -C _site
-          rm -rf _site/.github _site/tools _site/.claude _site/CLAUDE.md _site/.gitignore _site/anteprime
+          rm -rf _site/.github _site/tools _site/.claude _site/CLAUDE.md _site/regole-generali _site/STRUMENTI.md _site/.gitignore _site/anteprime
           for b in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/proposta/'); do
             n=${b##*/}
             case "$n" in ''|*[!0-9]*) continue;; esac
             d="_site/anteprime/$n"
             mkdir -p "$d"
             git archive "$b" | tar -x -C "$d"
-            rm -rf "$d/.github" "$d/tools" "$d/.claude" "$d/CLAUDE.md" "$d/.gitignore" "$d/sw.js" "$d/anteprime"
+            rm -rf "$d/.github" "$d/tools" "$d/.claude" "$d/CLAUDE.md" "$d/regole-generali" "$d/STRUMENTI.md" "$d/.gitignore" "$d/sw.js" "$d/anteprime"
             # prima di ogni altro script: salvataggi separati e numero dell'anteprima
             sed -i "0,/<script/s##<script>window.ZEN_PREFIX='zen-a$n:';window.ZEN_PREVIEW=$n;</script>\n  <script#" "$d/index.html"
             sed -i '/rel="manifest"/d' "$d/index.html"
